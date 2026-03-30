@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dexter 戴可思 - 天然金盏花呵护，科技见证。</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"PingFang SC"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#82B9E6', // 戴可思经典蓝
+                            secondary: '#F0F7FF', // 极浅蓝背景
+                            calendula: '#F3A63B', // 金盏花琥珀橙
+                            calendulaLight: '#FDEBD0', // 浅琥珀色
+                            text: '#2C3E50', // 深蓝灰文字
+                            lightText: '#7F8C8D', // 辅助文字
+                            white: '#FFFFFF',
+                            bg: '#F9FCFF' // 纯净白背景
+                        }
+                    },
+                    borderRadius: {
+                        '4xl': '3rem',
+                        '5xl': '4rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling and basic resets */
+        html { scroll-behavior: smooth; }
+        body { background-color: #F9FCFF; color: #2C3E50; overflow-x: hidden; }
+        
+        /* Custom styles for animations */
+        .fade-in-up { opacity: 0; transform: translateY(30px); }
+        
+        /* Image styles - Super rounded and soft */
+        .soft-rounded-img { border-radius: 3.5rem; overflow: hidden; box-shadow: 0 20px 50px rgba(130, 185, 230, 0.15); transition: transform 0.5s ease; }
+        .hero-img-container { overflow: hidden; border-radius: 4rem; }
+        .hero-img { transform-origin: center bottom; }
+        
+        /* Sticky section styling - Blend of Blue and Calendula Gold */
+        .sticky-container { height: 300vh; background: linear-gradient(180deg, #F9FCFF 0%, #82B9E6 40%, #F3A63B 70%, #2C3E50 100%); color: #fff; position: relative; }
+        .sticky-content { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        
+        .sticky-text-wrapper { position: absolute; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 2rem; }
+        .sticky-text { opacity: 0; transform: translateY(50px); font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+        @media (min-width: 768px) {
+            .sticky-text { font-size: 5rem; }
+        }
+        
+        .detail-text { opacity: 0; transform: translateY(20px); }
+
+        /* Button styles - Calendula Gold Accent */
+        .btn-primary { background-color: #F3A63B; color: #fff; border-radius: 9999px; padding: 14px 32px; font-weight: 600; font-size: 1.125rem; transition: all 0.3s ease; display: inline-block; box-shadow: 0 10px 20px rgba(243, 166, 59, 0.2); }
+        .btn-primary:hover { background-color: #e6952d; transform: translateY(-2px); box-shadow: 0 15px 30px rgba(243, 166, 59, 0.3); }
+        
+        .btn-secondary { background-color: transparent; color: #82B9E6; border-radius: 9999px; padding: 14px 32px; font-weight: 600; font-size: 1.125rem; transition: all 0.3s ease; display: inline-flex; align-items: center; }
+        .btn-secondary:hover { color: #F3A63B; }
+
+        /* Custom Glassmorphism for Navbar */
+        .nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.8); }
+        
+        /* Subtle gold accents */
+        .accent-dot { width: 8px; height: 8px; background-color: #F3A63B; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-500 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center mr-3 group-hover:bg-brand-calendula transition-colors duration-300">
+                        <span class="text-white font-bold text-xl">D</span>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-brand-text">Dexter</span>
+                    <span class="ml-2 text-sm font-medium text-brand-lightText border-l border-gray-200 pl-2">戴可思</span>
+                </div>
+                
+                <!-- Links (Desktop) -->
+                <div class="hidden md:flex space-x-12">
+                    <a href="#" class="text-[15px] font-medium text-brand-text hover:text-brand-calendula transition-colors">金盏花系列</a>
+                    <a href="#" class="text-[15px] font-medium text-brand-text hover:text-brand-calendula transition-colors">成分实验室</a>
+                    <a href="#" class="text-[15px] font-medium text-brand-text hover:text-brand-calendula transition-colors">品牌故事</a>
+                </div>
+                
+                <!-- Buy Button -->
+                <div>
+                    <a href="#" class="bg-brand-primary hover:bg-brand-calendula text-white text-[14px] font-bold py-2.5 px-7 rounded-full transition-all duration-300 shadow-sm">立即选购</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 md:pt-48 md:pb-32 overflow-hidden flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-brand-secondary via-brand-white to-brand-bg">
+        <div class="text-center z-10 px-4 max-w-5xl mx-auto mt-10">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-brand-calendulaLight text-brand-calendula text-sm font-bold mb-8 fade-in-up">
+                <span class="accent-dot"></span> 戴可思主打：金盏花特润霜
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-[5.8rem] font-bold tracking-tighter mb-8 fade-in-up hero-title text-brand-text leading-[1.1]">
+                天然金盏花，<br class="md:hidden" /><span class="text-brand-calendula">专为中国宝宝定制</span>。
+            </h1>
+            <p class="text-xl md:text-2xl text-brand-lightText mb-12 max-w-2xl mx-auto font-medium fade-in-up hero-subtitle leading-relaxed">
+                戴可思 Dexter，创立于 2017 年。<br/>坚持“成分天然”与“0 防腐剂”，让每一次涂抹都充满安全感。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 fade-in-up hero-buttons">
+                <a href="#" class="btn-primary">立即购买金盏花面霜</a>
+                <a href="#" class="btn-secondary group">进一步了解成分细节 <span class="ml-2 text-2xl transition-transform group-hover:translate-x-1">›</span></a>
+            </div>
+        </div>
+        
+        <!-- Hero Product Image (Focus on Calendula Cream) -->
+        <div class="w-full max-w-5xl mx-auto mt-20 md:mt-28 px-4 z-0 hero-img-container shadow-2xl">
+            <!-- Replacing with a realistic product image related to baby care / cream -->
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=2000&auto=format&fit=crop" alt="Dexter Calendula Cream" class="w-full h-auto hero-img object-cover object-center" style="max-height: 75vh;">
+        </div>
+    </section>
+
+    <!-- Product Feature (Sticky Scroll - Calendula Focus) -->
+    <section class="sticky-container" id="feature-section">
+        <div class="sticky-content">
+            <div class="sticky-text-wrapper text-1">
+                <p class="sticky-text text-brand-text">源于父爱。<br/><span class="text-brand-calendula">专注</span>，中国宝宝。</p>
+                <p class="text-xl md:text-2xl text-brand-lightText mt-8 detail-text font-medium max-w-2xl">创始人张晓军毕业于江南大学化工专业。因为想给孩子更好的呵护，2017年创立了戴可思。</p>
+            </div>
+            <div class="sticky-text-wrapper text-2">
+                <p class="sticky-text text-white">0 添加的执着。<br/><span class="text-brand-calendula">安全</span>，毫不妥协。</p>
+                <p class="text-xl md:text-2xl text-blue-100 mt-8 detail-text font-medium max-w-2xl">历时一年全球溯源，只为寻找真正不添加防腐剂的植物原料和金盏花活性物。</p>
+            </div>
+            <div class="sticky-text-wrapper text-3">
+                <p class="sticky-text text-white">联合实验室。<br/><span class="text-brand-primary">科研</span>，强劲支撑。</p>
+                <p class="text-xl md:text-2xl text-blue-100 mt-8 detail-text font-medium max-w-2xl">与江南大学共建“婴童护肤联合实验室”，70%-80% 产品配方坚持自主研发。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle & Emotion (Warm Calendula & Blue) -->
+    <section class="py-24 md:py-48 bg-white rounded-t-[4rem] -mt-16 relative z-10 shadow-[0_-30px_60px_rgba(130,185,230,0.1)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-32 items-center mb-40 lifestyle-row">
+                <div class="order-2 md:order-1 flex flex-col justify-center">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8 leading-[1.2] text-brand-text">暖金色的爱，<br/>在指尖绽放。</h2>
+                    <p class="text-xl text-brand-lightText mb-12 max-w-md leading-relaxed">戴可思金盏花系列，提取大自然最纯净的琥珀色能量。在每一次轻柔的涂抹中，让宝宝感受到来自母亲和科学的双重守护。</p>
+                    <a href="#" class="text-brand-calendula font-bold hover:text-brand-primary transition-colors inline-flex items-center text-lg group">
+                        探索我们的金盏花成分哲学 <span class="ml-2 text-xl transition-transform group-hover:translate-x-1">›</span>
+                    </a>
+                </div>
+                <div class="order-1 md:order-2 soft-rounded-img" style="border-radius: 4rem;">
+                    <!-- Replacing with Calendula/Baby related image -->
+                    <img src="https://images.unsplash.com/photo-1608285514603-68e3cc91ba1e?q=80&w=1200&auto=format&fit=crop" alt="Dexter Calendula Care" class="w-full h-[450px] md:h-[650px] object-cover lifestyle-img">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-32 items-center lifestyle-row">
+                <div class="order-1 soft-rounded-img" style="border-radius: 4rem;">
+                    <!-- Replacing with Mother and Baby image -->
+                    <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?q=80&w=1200&auto=format&fit=crop" alt="Baby Smile Dexter" class="w-full h-[450px] md:h-[650px] object-cover lifestyle-img">
+                </div>
+                <div class="order-2 flex flex-col justify-center md:pl-10">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8 leading-[1.2] text-brand-text">让每一寸肌肤，<br/>都深呼吸。</h2>
+                    <p class="text-xl text-brand-lightText mb-12 max-w-md leading-relaxed">戴可思不仅主打面霜，更提供全方位的金盏花洗护方案。温和清洁，深层滋养，让宝宝的微笑从此告别干痒红肿。</p>
+                    <a href="#" class="text-brand-primary font-bold hover:text-brand-calendula transition-colors inline-flex items-center text-lg group">
+                        选购全系列金盏花产品 <span class="ml-2 text-xl transition-transform group-hover:translate-x-1">›</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Soft Blue/Gray Footer) -->
+    <footer class="bg-brand-bg pt-24 pb-12 border-t border-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-20">
+                <div>
+                    <h3 class="text-xs font-bold text-brand-text tracking-[0.2em] uppercase mb-8">金盏花王牌</h3>
+                    <ul class="space-y-5">
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-calendula transition-colors">金盏花特润霜</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-calendula transition-colors">金盏花面霜加强版</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-calendula transition-colors">金盏花唇周霜</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-calendula transition-colors">全系列礼盒</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-brand-text tracking-[0.2em] uppercase mb-8">实验室专区</h3>
+                    <ul class="space-y-5">
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">联合研发中心</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">成分全透明</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">安全性报告</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">专家建议</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-brand-text tracking-[0.2em] uppercase mb-8">客户服务</h3>
+                    <ul class="space-y-5">
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">防伪溯源查询</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">订单与物流</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">退换货政策</a></li>
+                        <li><a href="#" class="text-[14px] text-brand-lightText hover:text-brand-primary transition-colors">在线客服</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-brand-text tracking-[0.2em] uppercase mb-8">关注戴可思</h3>
+                    <div class="flex space-x-5 mb-8">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center cursor-pointer hover:bg-brand-primary transition-colors group">
+                            <span class="text-brand-primary group-hover:text-white">W</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center cursor-pointer hover:bg-brand-calendula transition-colors group">
+                            <span class="text-brand-calendula group-hover:text-white">R</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center cursor-pointer hover:bg-brand-text transition-colors group">
+                            <span class="text-brand-text group-hover:text-white">V</span>
+                        </div>
+                    </div>
+                    <p class="text-[13px] text-brand-lightText leading-relaxed">
+                        加入我们的会员，获取最新母婴护理知识与专属优惠。
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-blue-50 pt-10 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-10 mb-6 md:mb-0">
+                    <p class="text-[12px] text-brand-lightText">
+                        &copy; 2024 Dexter 戴可思. 天然母婴洗护领导品牌。
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-[12px] text-brand-lightText hover:text-brand-primary transition-colors">苏ICP备XXXXXXXX号</a>
+                        <a href="#" class="text-[12px] text-brand-lightText hover:text-brand-primary transition-colors">隐私权政策</a>
+                        <a href="#" class="text-[12px] text-brand-lightText hover:text-brand-primary transition-colors">使用条款</a>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <span class="text-[12px] text-brand-lightText">中国 (简体中文)</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Section Animations (On Load)
+        const heroTl = gsap.timeline();
+        
+        heroTl.to(".fade-in-up", {
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+
+        // Hero Image Scale on Scroll
+        gsap.to(".hero-img", {
+            scale: 1.08,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".hero-img-container",
+                start: "top 80%",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-blur', 'shadow-sm', 'h-16');
+                nav.classList.remove('bg-transparent', 'h-20');
+            } else {
+                nav.classList.remove('nav-blur', 'shadow-sm', 'h-16');
+                nav.classList.add('bg-transparent', 'h-20');
+            }
+        });
+
+        // Sticky Feature Section Animations (Calendula & Blue Blend)
+        const texts = gsap.utils.toArray('.sticky-text-wrapper');
+        const stickyContainer = document.querySelector('.sticky-container');
+
+        let tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: stickyContainer,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.2
+            }
+        });
+
+        texts.forEach((textWrap, i) => {
+            const text = textWrap.querySelector('.sticky-text');
+            const detail = textWrap.querySelector('.detail-text');
+            
+            tl.to(text, { opacity: 1, y: 0, duration: 2 })
+              .to(detail, { opacity: 1, y: 0, duration: 1.2 }, "-=1")
+              .to(text, { opacity: 0, y: -60, duration: 2 }, "+=2")
+              .to(detail, { opacity: 0, y: -30, duration: 1.2 }, "-=2");
+        });
+
+        // Lifestyle Section Animations
+        const lifestyleRows = gsap.utils.toArray('.lifestyle-row');
+        lifestyleRows.forEach(row => {
+            gsap.from(row, {
+                y: 80,
+                opacity: 0,
+                duration: 1.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: row,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+            
+            const img = row.querySelector('.lifestyle-img');
+            if (img) {
+                gsap.to(img, {
+                    scale: 1.05,
+                    yPercent: 5,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: row,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
